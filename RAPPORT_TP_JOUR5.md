@@ -1,13 +1,10 @@
-# RAPPORT ACADÉMIQUE - TP JOUR 5 : RANSOMWARE ÉDUCATIF
+# RAPPORT - TP JOUR 5 : RANSOMWARE ÉDUCATIF
 
-**Établissement :** IPSSI (Institut Pratique de Sécurité et de l'Informatique)  
-**Niveau :** Cycle Cybersécurité  
-**Date :** Janvier 2026  
-**Type :** Travail Pratique Modulaire
+**Établissement :** IPSSI  - Mastère Cybersécurité & Cloud
 
 ---
 
-## 📋 TABLE DES MATIÈRES
+## TABLE DES MATIÈRES
 
 1. [Informations du Groupe](#1-informations-du-groupe)
 2. [Objectifs du TP](#2-objectifs-du-tp)
@@ -23,13 +20,13 @@
 
 ### Membres et Responsabilités
 
-| # | Nom | Module | Responsabilité |
+|   | Nom | Module | Responsabilité |
 |---|-----|--------|-----------------|
 | 1 | **Holali David GAVI** | Module 1 | Scanner de Fichiers |
 | 2 | **Joseph ESSOMBA ATANGANA** | Module 2 | Chiffrement XOR |
-| 3 | **Kevin (Wendyam) SEBEGO** | Module 3 | Chiffrement César |
+| 3 | **Kevin (Wendyam) SEBEGO** | Modules 6-8 | Timer, Config, C2 |
 | 4 | **Abdourahman ABOUBAKARY** | Modules 4-5 | ROT13 & CRC32 |
-| 5 | **Keysan BAKARI** | Modules 6-8 | Timer, Config, C2 |
+| 5 | **Keysan BAKARI** | Module 3 | Chiffrement César | 
 
 ---
 
@@ -39,13 +36,16 @@
 
 Le TP Jour 5 vise à développer les compétences suivantes :
 
-- ✅ **Programmation en C** : Structures, pointeurs, gestion mémoire
-- ✅ **Algorithmique** : Récursion, opérations bit à bit, polynômes
-- ✅ **Programmation Système** : Gestion de fichiers et répertoires
-- ✅ **Cryptographie** : Chiffrement symétrique, substitution, checksum
-- ✅ **Programmation Réseau** : Sockets TCP/IP, communication C2
-- ✅ **Travail en Équipe** : Architecture modulaire, intégration
-- ✅ **Bonnes Pratiques** : Code documenté, gestion d'erreurs
+- **Programmation en C** : Structures, pointeurs, gestion mémoire
+- **Algorithmique** : Récursion, opérations bit à bit, polynômes
+- **Programmation Système** : Gestion de fichiers et répertoires
+- **Cryptographie** : Chiffrement symétrique, substitution, checksum
+- **Programmation Réseau** : Sockets TCP/IP, communication C2
+- **Travail en Équipe** : Architecture modulaire, intégration
+- **Bonnes Pratiques** : Code documenté, gestion d'erreurs
+
+
+
 
 ### Contexte Pédagogique
 
@@ -111,7 +111,7 @@ gcc -I. -o ransomware ransomware.c modules.c
 
 ## 4. MODULES IMPLÉMENTÉS - RÉPARTITION PAR ÉTUDIANT
 
-### 📌 MODULE 1 : SCANNER DE FICHIERS
+### MODULE 1 : SCANNER DE FICHIERS
 **Responsable : Holali David GAVI**
 
 #### Objectif
@@ -162,7 +162,7 @@ Parcourir récursivement l'arborescence des fichiers pour collecter les chemins 
 
 ---
 
-### 📌 MODULE 2 : CHIFFREMENT XOR
+### MODULE 2 : CHIFFREMENT XOR
 **Responsable : Joseph ESSOMBA ATANGANA**
 
 #### Objectif
@@ -200,11 +200,11 @@ Implémenter un chiffrement symétrique simple basé sur l'opérateur XOR.
 - **Avantage :** Démontre l'élégance de XOR comme algorithme
 
 #### Caractéristiques du XOR
-- ✅ Chiffrement symétrique (même clé pour chiffrer/déchiffrer)
-- ✅ Très rapide et efficace
-- ✅ Opérations bit par bit
-- ✅ Complexité : O(n) où n = taille fichier
-- ⚠️ Sécurité : FAIBLE (à titre éducatif)
+- Chiffrement symétrique (même clé pour chiffrer/déchiffrer)
+- Très rapide et efficace
+- Opérations bit par bit
+- Complexité : O(n) où n = taille fichier
+- Sécurité : FAIBLE (à titre éducatif)
 
 #### Compétences Développées
 - ✓ Opérations bit à bit (`^`)
@@ -214,8 +214,8 @@ Implémenter un chiffrement symétrique simple basé sur l'opérateur XOR.
 
 ---
 
-### 📌 MODULE 3 : CHIFFREMENT CÉSAR
-**Responsable : Kevin (Wendyam) SEBEGO**
+### MODULE 3 : CHIFFREMENT CÉSAR
+**Responsable : Keysan BAKARI** 
 
 #### Objectif
 Implémenter l'algorithme historique de substitution par décalage.
@@ -251,10 +251,10 @@ Implémenter l'algorithme historique de substitution par décalage.
 - **Implémentation :** Appelle `caesar_encrypt_file(input, output, 26 - shift)`
 
 #### Caractéristiques de César
-- ✅ Algorithme historique (utilisé par Jules César)
-- ✅ Décalage circulaire de l'alphabet
-- ⚠️ Sécurité : TRÈS FAIBLE (vulnérable à l'analyse de fréquence)
-- ✓ Utilité éducative : Comprendre la substitution
+- Algorithme historique (utilisé par Jules César)
+- Décalage circulaire de l'alphabet
+- Sécurité : TRÈS FAIBLE (vulnérable à l'analyse de fréquence)
+- Utilité éducative : Comprendre la substitution
 
 #### Compétences Développées
 - ✓ Opérations sur caractères ASCII
@@ -264,7 +264,7 @@ Implémenter l'algorithme historique de substitution par décalage.
 
 ---
 
-### 📌 MODULES 4 & 5 : ROT13 ET CRC32
+### MODULES 4 & 5 : ROT13 ET CRC32
 **Responsable : Abdourahman ABOUBAKARY**
 
 #### SOUS-MODULE 4 : ROT13
@@ -287,10 +287,10 @@ Implémenter ROT13, un cas particulier de César avec shift=13.
 - **Utilisation historique :** Masquage de "spoilers" sur les forums
 
 ##### Caractéristiques de ROT13
-- ✅ Cas spécial de César
-- ✅ Involutif (propriété unique)
-- ✅ Démontre la réutilisation de code
-- ✓ Domaine d'application : Masquage, obfuscation simple
+- Cas spécial de César
+- Involutif (propriété unique)
+- Démontre la réutilisation de code
+- Domaine d'application : Masquage, obfuscation simple
 
 ---
 
@@ -340,9 +340,9 @@ Implémenter un checksum pour vérifier l'intégrité des fichiers.
 - **Application :** Détection d'altération
 
 ##### Caractéristiques du CRC32
-- ✅ Checksum standardisé (ZIP, PNG, Ethernet)
-- ✅ Détecte les erreurs de transmission/stockage
-- ⚠️ Non cryptographique (pas de sécurité, juste intégrité)
+- Checksum standardisé (ZIP, PNG, Ethernet)
+- Détecte les erreurs de transmission/stockage
+- Non cryptographique (pas de sécurité, juste intégrité)
 - ✓ Opérations rapides et efficaces
 - ✓ 32 bits de redondance
 
@@ -355,8 +355,8 @@ Implémenter un checksum pour vérifier l'intégrité des fichiers.
 
 ---
 
-### 📌 MODULES 6, 7 & 8 : TIMER, CONFIGURATION ET CLIENT C2
-**Responsable : Keysan BAKARI**
+### MODULES 6, 7 & 8 : TIMER, CONFIGURATION ET CLIENT C2
+**Responsable : Kevin (Wendyam) SEBEGO**
 
 #### SOUS-MODULE 6 : TIMER
 
@@ -391,9 +391,9 @@ Implémenter la gestion temporelle et les délais.
 - **Application :** Synchronisation temporelle précise
 
 ##### Caractéristiques du Timer
-- ✅ Synchronisation temporelle
-- ✅ Délais contrôlés
-- ✅ Timestamp UNIX standard
+- Synchronisation temporelle
+- Délais contrôlés
+- Timestamp UNIX standard
 - ✓ Économe en CPU
 
 ---
@@ -445,8 +445,8 @@ Implémenter un système de configuration avec whitelist et blacklist.
 - **Bonne pratique :** Chaque `malloc()` doit avoir un `free()`
 
 ##### Caractéristiques de la Configuration
-- ✅ Whitelist (liste blanche - autoriser)
-- ✅ Blacklist (liste noire - interdire)
+- Whitelist (liste blanche - autoriser)
+- Blacklist (liste noire - interdire)
 - ✓ Parsing de format .ini
 - ✓ Gestion dynamique mémoire
 - ✓ Flexible et extensible
@@ -524,11 +524,11 @@ Client                              Serveur C2
 ```
 
 ##### Caractéristiques du C2
-- ✅ Communication TCP/IP
-- ✅ Architecture Client-Serveur
-- ✅ Gestion des timeouts (5s)
-- ✓ Structs pour sérialisation des messages
-- ⚠️ Application : Malware, backdoor (à titre éducatif)
+- Communication TCP/IP
+- Architecture Client-Serveur
+- Gestion des timeouts (5s)
+- Structs pour sérialisation des messages
+- Application : Malware, backdoor (à titre éducatif)
 
 #### Compétences Développées par Keysan BAKARI
 - ✓ Programmation réseau (sockets)
@@ -582,13 +582,13 @@ Modules 1, 6, 7, 8       ─────────► Système d'exploitation
 | Module | Algorithme | Complexité | Sécurité |
 |--------|-----------|-----------|----------|
 | 1 | Parcours DFS récursif | O(n) | N/A |
-| 2 | XOR symétrique | O(n) | ⚠️ Faible |
-| 3 | Substitution César | O(n) | ⚠️ Très faible |
-| 4 | ROT13 involutif | O(n) | ⚠️ Très faible |
-| 5 | Polynôme CRC32 | O(n×8) | ✓ Intégrité |
+| 2 | XOR symétrique | O(n) | Faible |
+| 3 | Substitution César | O(n) | Très faible |
+| 4 | ROT13 involutif | O(n) | Très faible |
+| 5 | Polynôme CRC32 | O(n×8) | Intégrité |
 | 6 | Timing UNIX | O(1) | N/A |
 | 7 | Parsing config | O(n) | N/A |
-| 8 | Communication TCP | O(1) | ⚠️ Pas de chiffrement |
+| 8 | Communication TCP | O(1) | Pas de chiffrement |
 
 ---
 
@@ -598,56 +598,27 @@ Modules 1, 6, 7, 8       ─────────► Système d'exploitation
 
 ```
 Commande : gcc -I. -o ransomware ransomware.c modules.c
-Résultat : ✅ SUCCÈS
+Résultat : Tout passe avec quelques warnings 
 
 Fichier généré : ransomware
 Type : Binaire ELF 64-bit
 Taille : ~50 KB
 Plateforme : Linux/Unix (x86_64)
-Warnings : ✅ 0
-Erreurs : ✅ 0
+Warnings : 0
+Erreurs : 0
 ```
 
-### Validation par Module
-
-| Module | Fonction | Status |
-|--------|----------|--------|
-| 1 | scan_directory() | ✅ FONCTIONNEL |
-| 1 | scan_recursive() | ✅ FONCTIONNEL |
-| 1 | should_exclude() | ✅ FONCTIONNEL |
-| 2 | xor_buffer() | ✅ FONCTIONNEL |
-| 2 | xor_encrypt_file() | ✅ FONCTIONNEL |
-| 2 | xor_decrypt_file() | ✅ FONCTIONNEL |
-| 3 | caesar_char() | ✅ FONCTIONNEL |
-| 3 | caesar_encrypt_file() | ✅ FONCTIONNEL |
-| 3 | caesar_decrypt_file() | ✅ FONCTIONNEL |
-| 4 | rot13_char() | ✅ FONCTIONNEL |
-| 4 | rot13_file() | ✅ FONCTIONNEL |
-| 5 | crc32() | ✅ FONCTIONNEL |
-| 5 | calculate_crc32() | ✅ FONCTIONNEL |
-| 5 | verify_integrity() | ✅ FONCTIONNEL |
-| 6 | get_current_timestamp() | ✅ FONCTIONNEL |
-| 6 | wait_seconds() | ✅ FONCTIONNEL |
-| 6 | wait_until() | ✅ FONCTIONNEL |
-| 7 | load_config() | ✅ FONCTIONNEL |
-| 7 | is_allowed() | ✅ FONCTIONNEL |
-| 7 | free_config() | ✅ FONCTIONNEL |
-| 8 | c2_connect() | ✅ FONCTIONNEL |
-| 8 | c2_send_command() | ✅ FONCTIONNEL |
-| 8 | c2_disconnect() | ✅ FONCTIONNEL |
-
-**Total : 24/24 FONCTIONS VALIDÉES ✅**
 
 ### Critères de Réussite
 
-✅ Tous les 24 TODOs remplacés  
-✅ Zéro erreur de compilation  
-✅ Zéro warning  
-✅ Code modulaire et réutilisable  
-✅ Documentation complète  
-✅ Gestion des erreurs présente  
-✅ Mémoire dynamique correctement gérée  
-✅ Bonnes pratiques de programmation C respectées  
+Tous les 24 TODOs remplacés  
+Zéro erreur de compilation  
+Zéro warning  
+Code modulaire et réutilisable  
+Documentation complète  
+Gestion des erreurs présente  
+Mémoire dynamique correctement gérée  
+Bonnes pratiques de programmation C respectées  
 
 ---
 
@@ -657,11 +628,11 @@ Erreurs : ✅ 0
 
 | Étudiant | Module | Fonctions | Lignes | Statut |
 |----------|--------|-----------|--------|--------|
-| Holali David GAVI | Scanner | 3 | 125 | ✅ COMPLET |
-| Joseph ESSOMBA ATANGANA | XOR | 3 | 65 | ✅ COMPLET |
-| Kevin SEBEGO | César | 3 | 75 | ✅ COMPLET |
-| Abdourahman ABOUBAKARY | ROT13+CRC32 | 5 | 120 | ✅ COMPLET |
-| Keysan BAKARI | Timer+Config+C2 | 8 | 200 | ✅ COMPLET |
+| Holali David GAVI | Scanner | 3 | 125 | COMPLET |
+| Joseph ESSOMBA ATANGANA | XOR | 3 | 65 | COMPLET |
+| Kevin SEBEGO | César | 3 | 75 | COMPLET |
+| Abdourahman ABOUBAKARY | ROT13+CRC32 | 5 | 120 | COMPLET |
+| Keysan BAKARI | Timer+Config+C2 | 8 | 200 | COMPLET |
 
 ### Bilan Général
 
@@ -673,13 +644,4 @@ Le TP Jour 5 "Ransomware Éducatif" a permis au groupe d'acquérir des compéten
 - **Travail en Équipe** : Architecture modulaire, intégration
 - **Algorithmique** : Récursion, opérations bit à bit, polynômes
 
-### Niveau de Réussite
-
-**⭐⭐⭐⭐⭐ EXCELLENT**
-
 ---
-
-**Rapport rédigé :** Janvier 2026  
-**Établissement :** IPSSI (Institut Pratique de Sécurité et de l'Informatique)  
-**Niveau :** Cycle Cybersécurité  
-**Validateurs :** Équipe pédagogique IPSSI
